@@ -36,6 +36,10 @@ footer{border-top:var(--line);margin-top:76px;padding:26px 0 40px}
 article{max-width:730px;font-size:19px;line-height:1.75}
 article h1,article h2{margin-top:36px}
 article time{display:block;margin-bottom:32px}
+article img{display:block;max-width:100%;height:auto;margin:1.6em auto}
+article pre{overflow-x:auto;padding:1em;border-radius:10px;font-size:.86em}
+article :not(pre)>code{overflow-wrap:anywhere}
+article p a,article li a{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
 @media(max-width:800px){
 .hero{grid-template-columns:1fr;padding:44px 0;gap:25px}
 .scene{max-width:440px;justify-self:center}
