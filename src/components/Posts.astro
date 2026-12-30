@@ -1,0 +1,7 @@
+---
+import {getCollection} from 'astro:content';
+const posts=(await getCollection('blog')).sort((a,b)=>+b.data.pubDate-+a.data.pubDate).slice(0,Astro.props.limit);
+---
+{posts.map(({id,data})=><a class="row" href={'/blog/'+id+'/'}>
+<time datetime={data.pubDate.toISOString()}>{data.pubDate.toLocaleDateString('en-US',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'})}</time>
+<strong>{data.title}</strong><em>{data.category}</em><b>↗</b></a>)}

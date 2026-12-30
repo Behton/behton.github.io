@@ -1,0 +1,55 @@
+---
+let seed=71;
+const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+const pixels=Array.from({length:104},()=>Array<string>(160).fill(''));
+function paint(x:number,y:number,w:number,h:number,c:string){
+ for(let j=y;j<y+h;j++) if(pixels[j]) pixels[j].fill(c,Math.max(x,0),Math.min(x+w,160));
+}
+for(let y=5;y<83;y++){
+ const r=Math.round(Math.sqrt(54**2-(y-59)**2));
+ paint(84-r,y,2*r,1,y<26?'#ffe9cb':y<45?'#ffdab1':'#ffb879');
+ if(y>=14&&y<=58){
+ const s=Math.round(Math.sqrt(22**2-(y-36)**2));
+ paint(95-s,y,2*s,1,y<36?'#ff6327':'#ff803d');
+ }
+}
+for(const [x,y] of [[22,29],[115,23],[6,43],[85,40],[119,36]]){
+ for(let i=0;i<8;i++)paint(x+Math.floor(rand()*20),y-Math.floor(rand()*4),5+Math.floor(rand()*15),2,'#fff8e9');
+}
+for(const [x,y] of [[69,19],[60,23],[74,25]]){
+ paint(x,y,2,1,'#28252a');paint(x+2,y+1,1,1,'#28252a');paint(x+3,y,2,1,'#28252a');
+}
+const layers=['#ef895a','#bd5945','#743945','#392937','#1f1f27'];
+const heights=[[64,55,49,32,46,54,49,39,50,45,65],[68,47,38,53,60,55,63,54,46,53,60],[57,46,56,61,65,68,69,65,56,57,51],[60,59,65,69,74,78,76,71,68,62,60],[66,72,76,79,86,95,88,84,78,69,65]];
+heights.forEach((points,k)=>{
+ const c=layers[k];
+ for(let x=0;x<160;x++){
+ const i=Math.floor(x/16),t=x/16-i;
+ const y=Math.round(points[i]*(1-t)+points[i+1]*t+rand()*2+Math.sin(x*.65));
+ const edge=Math.min(x,159-x);
+ const end=Math.min(97-Math.floor(rand()*3),69+edge*2+Math.floor(rand()*6));
+ if(edge<rand()*5)continue;
+ paint(x,y,1,end-y,c);
+ if(k===2)paint(x,71,1,end-71,rand()<.4?'#ffae65':'#ff8348');
+ if(k>=3 && rand()<.26){
+ const h=Math.floor((1+Math.abs(x-85)/28)*(2+rand()*7));
+ for(let j=0;j<h;j++){
+ const w=Math.floor(j*.2*(.55+rand()*.65));
+ paint(x-w,y-h+j,w*2+1,1,c);
+ }
+ }
+ }
+ if(k===2)for(let i=0;i<55;i++)paint(70+Math.floor(rand()*40),71+Math.floor(rand()*19),Math.ceil(rand()*10),1,'#ffe19b');
+});
+const paths=new Map<string,string>();
+pixels.forEach((row,y)=>{
+ for(let x=0;x<160;){
+ const color=row[x],start=x;
+ while(row[x]===color)x++;
+ if(color)paths.set(color,(paths.get(color)||'')+'M'+start+' '+y+'h'+(x-start)+'v1H'+start+'z');
+ }
+});
+---
+<svg class="scene" viewBox="0 0 160 104" shape-rendering="crispEdges" aria-hidden="true">
+{Array.from(paths,([fill,d])=><path {fill} {d}/>)}
+</svg>

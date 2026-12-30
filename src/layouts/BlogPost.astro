@@ -1,0 +1,9 @@
+---
+import Page from './Page.astro';
+const {title,description,pubDate}=Astro.props;
+---
+<Page {title} {description}><article>
+<a href="/blog/">← All posts</a>
+<h1>{title}</h1>
+<time datetime={pubDate.toISOString()}>{pubDate.toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})}</time>
+<slot/></article></Page>

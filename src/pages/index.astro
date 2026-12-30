@@ -1,0 +1,17 @@
+---
+import { SITE_TITLE } from '../consts';
+import Page from '../layouts/Page.astro';
+import Posts from '../components/Posts.astro';
+import Portrait from '../components/Portrait.astro';
+---
+<Page>
+<section class="hero">
+<div><small>PERSONAL BLOG</small>
+<h1>Hi, I’m {SITE_TITLE}<span>.</span></h1>
+<p>I write about AI, DevOps, and what I learn while building my own projects.</p>
+<a class="button" href="/about/">More about me <b>→</b></a></div>
+<Portrait />
+</section>
+<section><div class="heading"><h2>Latest posts</h2><a href="/blog/">All posts →</a></div>
+<Posts limit={3}/></section>
+</Page>

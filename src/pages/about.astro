@@ -1,0 +1,12 @@
+---
+import { SITE_TITLE } from '../consts';
+import Page from '../layouts/Page.astro';
+import Portrait from '../components/Portrait.astro';
+---
+<Page title="About me"><section class="hero"><div>
+<small>ABOUT ME</small><h1>I’m {SITE_TITLE}<span>.</span></h1>
+<p>I’m curious about how AI can help with everyday coding. I like small projects that let me take one idea from start to finish.</p>
+<p>This blog is my public notebook. It’s where I keep examples, questions, and solutions I want to revisit.</p>
+<a class="button" href="https://github.com/Behton">My GitHub ↗</a></div>
+<Portrait />
+</section></Page>
